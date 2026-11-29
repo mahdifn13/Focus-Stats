@@ -40,17 +40,6 @@ computed inside the app. It declares no data sharing.
 - The completion punchcard shows when tasks were completed, not when you focused, because
   Super Productivity stores tracked time per day, not per hour.
 
-## Development
-
-There is no build step. The plugin is four files in `plugin/`.
-
-```bash
-GH_USER=yourname ./scripts/build.sh   # builds dist/*.zip and prints the SHA-256
-```
-
-Opening `plugin/index.html` in a browser (outside the app) shows the dashboard with demo
-data, which is handy for working on the design.
-
 ## Requirements
 
 Super Productivity 20.0.0 or newer.
