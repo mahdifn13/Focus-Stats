@@ -6,6 +6,15 @@ changes from one period to the next.
 
 ![Dark theme](docs/screenshot-dark.png)
 
+<details>
+<summary>Light theme</summary>
+
+![Light theme](docs/screenshot-light.png)
+
+</details>
+
+_Screenshots use demo data._
+
 ## Features
 
 - **Today, Week, Month, Year and Custom** periods, with navigation to earlier periods
@@ -47,4 +56,3 @@ Super Productivity 20.0.0 or newer.
 ## License
 
 [MIT](LICENSE)
-
