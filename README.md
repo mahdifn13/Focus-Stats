@@ -14,13 +14,12 @@ A glass-style statistics dashboard plugin for [Super Productivity](https://githu
 
 ## Screenshots
 
-![Overview, light theme](docs/screenshots/overview-light.png)
 
 ![Overview, dark theme](docs/screenshots/overview-dark.png)
 
-| Breakdown: hover a slice | Click a slice to see its tasks |
-|---|---|
-| ![Breakdown hover](docs/screenshots/breakdown-hover.png) | ![Task details](docs/screenshots/task-details.png) |
+| Breakdown: hover a slice                                 | Click a slice to see its tasks                     | Share card |
+| -------------------------------------------------------- | -------------------------------------------------- | ---------- |
+| ![Breakdown hover](docs/screenshots/breakdown-hover.png) | ![Task details](docs/screenshots/task-details.png) |   ![Share card](docs/screenshots/share_card.jpg)         |
 
 ![Time entries with search and status](docs/screenshots/time-entries.png)
 
