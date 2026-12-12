@@ -1,58 +1,49 @@
 # Focus Stats
 
-A glass-style stats dashboard plugin for [Super Productivity](https://super-productivity.com/).
-It reads your tasks, projects, tags and habits and shows how your focus time
-changes from one period to the next.
-
-![Dark theme](docs/screenshot-dark.png)
-
-<details>
-<summary>Light theme</summary>
-
-![Light theme](docs/screenshot-light.png)
-
-</details>
-
-_Screenshots use demo data._
+A glass-style statistics dashboard plugin for [Super Productivity](https://github.com/super-productivity/super-productivity).
 
 ## Features
 
-- **Today, Week, Month, Year and Custom** periods, with navigation to earlier periods
-- **Compare switch**: compare with the previous period, or with any period you pick in Custom
-  (the current, unfinished period is compared with the same number of elapsed days)
-- Daily goal line and a "goal days" counter
-- Focus time chart, breakdown by **project or tag**, weekday averages
-- **Growth trend** over the last 12 weeks or months
-- **Activity map** (3, 6 or 12 months), **records**, and a **completion punchcard**
-- **Habits** from your simple counters (or from repeating tasks if you have no counters)
-- Task counters: completed, overdue, completed late
-- Sortable, paged table of time entries
-- Follows the light or dark theme of the app
+- Period views: Today, Week, Month, Year, All years and Custom, with comparison against the previous period
+- Growth trend, records, punchcard and habit tracking
+- Breakdown donut by project or tag: hover a slice for its share and time, click it to list the tasks behind it
+- Time entries table with sorting, search by task name and a Status column (Done, Late, Won't do, Open, Overdue)
+- Custom range with explicit Apply, validation, and warnings for overlapping or unequal periods
+- Light, dark and auto themes
+- Share card export
+
+## Screenshots
+
+![Overview, light theme](docs/screenshots/overview-light.png)
+
+![Overview, dark theme](docs/screenshots/overview-dark.png)
+
+| Breakdown: hover a slice | Click a slice to see its tasks |
+|---|---|
+| ![Breakdown hover](docs/screenshots/breakdown-hover.png) | ![Task details](docs/screenshots/task-details.png) |
+
+![Time entries with search and status](docs/screenshots/time-entries.png)
+
+![Custom range with comparison](docs/screenshots/custom-range.png)
+
+*Screenshots use generated sample data.*
 
 ## Install
 
-1. Download `focus-stats-<version>.zip` from the [Releases](../../releases) page.
-2. In Super Productivity open **Settings → Plugins → Choose Plugin File** and pick the ZIP.
+1. Zip the four files so they sit at the top level of the archive: `manifest.json`, `plugin.js`, `index.html`, `icon.svg`.
+2. In Super Productivity, upload the zip in the plugin settings.
 
-## Privacy
+## Files
 
-The plugin runs in a sandboxed iframe and has no network access. Everything it shows is
-computed inside the app. It declares no data sharing.
+| File | Purpose |
+|---|---|
+| `manifest.json` | Plugin metadata and permissions |
+| `plugin.js` | Runs inside the app: tells the dashboard when data changes and which theme is active |
+| `index.html` | The dashboard (HTML, CSS and JavaScript in one file) |
+| `icon.svg` | Plugin icon |
 
-## How numbers are counted
+## Notes
 
-- Time is read from each task's `timeSpentOnDay`. Subtasks are skipped because their time
-  is already included in the parent task, so nothing is counted twice.
-- A task with several tags counts for each of its tags in the tag breakdown; the total in
-  the middle of the chart is the real total.
-- Weeks start on Monday.
-- The completion punchcard shows when tasks were completed, not when you focused, because
-  Super Productivity stores tracked time per day, not per hour.
-
-## Requirements
-
-Super Productivity 20.0.0 or newer.
-
-## License
-
-[MIT](LICENSE)
+- Requires Super Productivity 20.0.0 or newer.
+- The Status column uses the task's `wontDoOn` field, which is not part of the documented plugin API, so it may change in future versions.
+- Time estimates are not used.
