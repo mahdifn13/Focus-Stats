@@ -5,10 +5,13 @@
 const PLUGIN_ID = 'focus-stats'; // must match "id" in manifest.json
 
 // The ACTION hook fires for every Redux action, and a running timer fires one
-// per second. Wait until actions stop, but never longer than MAX_WAIT_MS, so a
-// running timer still lets the dashboard catch up.
+// per second. Wait until actions stop. If they never stop (a timer is running),
+// refresh every MAX_WAIT_MS at first and then only every BUSY_MAX_WAIT_MS, because
+// each refresh rereads all tasks and the archive. A quiet moment resets this.
 const QUIET_MS = 1500;
 const MAX_WAIT_MS = 5000;
+const BUSY_MAX_WAIT_MS = 30000;
+let busy = false;
 let timer = null;
 let firstPendingAt = 0;
 let lastTheme;
@@ -54,6 +57,8 @@ function pushTheme(force) {
 
 async function notify() {
   timer = null;
+  // Forced by the wait limit (actions kept coming) means a timer is running.
+  busy = Date.now() - firstPendingAt >= (busy ? BUSY_MAX_WAIT_MS : MAX_WAIT_MS) - 50;
   firstPendingAt = 0;
   const list = frames();
   if (!list.length) return;
@@ -74,7 +79,7 @@ function schedule() {
   const now = Date.now();
   if (!firstPendingAt) firstPendingAt = now;
   if (timer) clearTimeout(timer);
-  timer = setTimeout(notify, Math.max(0, Math.min(QUIET_MS, firstPendingAt + MAX_WAIT_MS - now)));
+  timer = setTimeout(notify, Math.max(0, Math.min(QUIET_MS, firstPendingAt + (busy ? BUSY_MAX_WAIT_MS : MAX_WAIT_MS) - now)));
 }
 
 PluginAPI.registerHook(PluginAPI.Hooks.ACTION, schedule);

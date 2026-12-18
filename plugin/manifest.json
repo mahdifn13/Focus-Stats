@@ -1,7 +1,7 @@
 {
   "id": "focus-stats",
   "name": "Focus Stats",
-  "version": "1.14.2",
+  "version": "1.14.3",
   "description": "Glass-style stats dashboard: period comparison, growth trend, records, punchcard and habits.",
   "manifestVersion": 1,
   "minSupVersion": "20.0.0",
